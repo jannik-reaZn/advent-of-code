@@ -1,6 +1,6 @@
-# Advent of Code 2025 - Rust
+# Advent of Code 2026 - Rust
 
-My solutions for [Advent of Code 2025](https://adventofcode.com/2025) written in Rust.
+My solutions for [Advent of Code 2026](https://adventofcode.com/2026) written in Rust.
 
 ## Running Solutions
 

@@ -58,8 +58,8 @@ cat > "src/bin/day${DAY}.rs" << EOF
 /// Run with: cargo run --bin day${DAY}
 /// Run tests: cargo test day${DAY}
 
-use aoc_2025::days::day${DAY};
-use aoc_2025::read_input;
+use aoc_2026::days::day${DAY};
+use aoc_2026::read_input;
 
 fn main() {
     let input = read_input($1);
