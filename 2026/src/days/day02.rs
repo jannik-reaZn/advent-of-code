@@ -31,13 +31,13 @@ impl Colors {
             .max_by_key(|&(_, distance)| distance)
     }
 
-    pub fn count_colors(colors: &str) -> HashMap<Colors, i32> {
+    pub fn count_colors(colors: &str) -> Result<HashMap<Colors, i32>, String> {
         let mut colors_count = HashMap::new();
         for c in colors.chars() {
-            let color = Colors::try_from(c).expect("counting colors");
+            let color = Colors::try_from(c)?;
             *colors_count.entry(color).or_insert(0) += 1;
         }
-        colors_count
+        Ok(colors_count)
     }
 }
 
@@ -57,21 +57,21 @@ impl TryFrom<char> for Colors {
     }
 }
 
-pub fn part1(input: &str) -> i32 {
+pub fn part1(input: &str) -> Result<i32, String> {
     let mut total_distance = 0;
     let mut from = Colors::R;
     for c in input.trim().chars() {
-        let to = Colors::try_from(c).expect("parsing part 1 input");
+        let to = Colors::try_from(c)?;
         total_distance += Colors::distance(from, to);
         from = to;
     }
-    total_distance
+    Ok(total_distance)
 }
 
-pub fn part2(input: &str) -> i32 {
+pub fn part2(input: &str) -> Result<i32, String> {
     let mut total_distance = 0;
     let mut from = Colors::R;
-    let mut count = Colors::count_colors(input.trim());
+    let mut count = Colors::count_colors(input.trim())?;
     while !count.is_empty() {
         let Some((color, dist)) = Colors::max_distance(&count, from) else {
             break;
@@ -85,7 +85,7 @@ pub fn part2(input: &str) -> i32 {
             count.remove(&color);
         }
     }
-    total_distance
+    Ok(total_distance)
 }
 
 #[cfg(test)]
@@ -107,14 +107,14 @@ mod tests {
     #[case("vbgyor", 30)]
     #[case("vvvvvv", 35)]
     fn test_part1(#[case] input: &str, #[case] distance: i32) {
-        assert_eq!(part1(input), distance);
+        assert_eq!(part1(input), Ok(distance));
     }
 
     #[rstest]
     #[case("vvv", HashMap::from([(Colors::V, 3)]))]
     #[case("vvr", HashMap::from([(Colors::V, 2), (Colors::R, 1)]))]
     fn test_count_colors(#[case] colors: &str, #[case] color_count: HashMap<Colors, i32>) {
-        assert_eq!(Colors::count_colors(colors), color_count);
+        assert_eq!(Colors::count_colors(colors), Ok(color_count));
     }
 
     #[rstest]
@@ -135,6 +135,6 @@ mod tests {
     #[case("groovyyoyo", 55)]
     #[case("roygbvroygbvroygbv", 103)]
     fn test_part2(#[case] input: &str, #[case] distance: i32) {
-        assert_eq!(part2(input), distance);
+        assert_eq!(part2(input), Ok(distance));
     }
 }
