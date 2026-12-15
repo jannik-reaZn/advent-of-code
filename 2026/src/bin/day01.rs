@@ -1,7 +1,7 @@
-/// Binary executable for Day 01
-///
-/// Run with: cargo run --bin day01
-/// Run tests: cargo test day01
+//! Binary executable for Day 01
+//!
+//! Run with: cargo run --bin day01
+//! Run tests: cargo test day01
 use aoc_2026::days::day01;
 use aoc_2026::read_input;
 

@@ -1,7 +1,7 @@
-/// Solution for Day 1
-///
-/// This module contains the logic for solving both parts of day 1.
-/// Tests are included in this file using #[cfg(test)].
+//! Solution for Day 1
+//!
+//! This module contains the logic for solving both parts of day 1.
+//! Tests are included in this file using #[cfg(test)].
 use std::collections::HashMap;
 
 pub fn part1(input: &str) -> u32 {

@@ -15,10 +15,10 @@ echo "Creating files for Day $DAY..."
 
 # Create the day module (src/days/dayXX.rs)
 cat > "src/days/day${DAY}.rs" << 'EOF'
-/// Solution for Day DAY_NUM
-/// 
-/// This module contains the logic for solving both parts of day DAY_NUM.
-/// Tests are included in this file using #[cfg(test)].
+//! Solution for Day DAY_NUM
+//!
+//! This module contains the logic for solving both parts of day DAY_NUM.
+//! Tests are included in this file using #[cfg(test)].
 
 pub fn part1(input: &str) -> i32 {
     // TODO: Implement part 1
@@ -53,10 +53,10 @@ sed -i "s/DAY_NUM/$1/g" "src/days/day${DAY}.rs"
 
 # Create the binary (src/bin/dayXX.rs)
 cat > "src/bin/day${DAY}.rs" << EOF
-/// Binary executable for Day $DAY
-/// 
-/// Run with: cargo run --bin day${DAY}
-/// Run tests: cargo test day${DAY}
+//! Binary executable for Day $DAY
+//!
+//! Run with: cargo run --bin day${DAY}
+//! Run tests: cargo test day${DAY}
 
 use aoc_2026::days::day${DAY};
 use aoc_2026::read_input;
