@@ -5,6 +5,8 @@
 
 use std::collections::HashMap;
 
+const COLOR_COUNT: i32 = 6;
+
 #[derive(Clone, Copy, Hash, PartialEq, Eq, Debug)]
 pub enum Colors {
     R, // red
@@ -16,18 +18,17 @@ pub enum Colors {
 }
 
 impl Colors {
-    pub fn distance(from: Colors, to: Colors) -> i32 {
-        let diff = to as i32 - from as i32;
-        if diff <= 0 {
-            return diff + 6;
-        }
-        diff
+    pub fn distance(self, to: Colors) -> i32 {
+        let diff = to as i32 - self as i32;
+        // Wrap onto 1..=COLOR_COUNT: shift down by 1 so rem_euclid yields 0..COLOR_COUNT,
+        // then shift back up, so a diff of 0 means a full loop (COLOR_COUNT), not 0.
+        (diff - 1).rem_euclid(COLOR_COUNT) + 1
     }
 
     pub fn max_distance(colors: &HashMap<Colors, i32>, from: Colors) -> Option<(Colors, i32)> {
         colors
             .keys()
-            .map(|&to| (to, Colors::distance(from, to)))
+            .map(|&to| (to, from.distance(to)))
             .max_by_key(|&(_, distance)| distance)
     }
 
@@ -62,7 +63,7 @@ pub fn part1(input: &str) -> Result<i32, String> {
     let mut from = Colors::R;
     for c in input.trim().chars() {
         let to = Colors::try_from(c)?;
-        total_distance += Colors::distance(from, to);
+        total_distance += from.distance(to);
         from = to;
     }
     Ok(total_distance)
@@ -99,7 +100,7 @@ mod tests {
     #[case(Colors::B, Colors::G, 5)]
     #[case(Colors::V, Colors::R, 1)]
     fn test_color_distance(#[case] from: Colors, #[case] to: Colors, #[case] distance: i32) {
-        assert_eq!(Colors::distance(from, to), distance);
+        assert_eq!(from.distance(to), distance);
     }
 
     #[rstest]
