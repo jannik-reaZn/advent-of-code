@@ -103,11 +103,36 @@ mod tests {
     }
 
     #[rstest]
+    #[case('r', Ok(Colors::R))]
+    #[case('v', Ok(Colors::V))]
+    #[case('x', Err("The character x is not a valid color".to_string()))]
+    #[case('R', Err("The character R is not a valid color".to_string()))]
+    fn test_try_from(#[case] c: char, #[case] expected: Result<Colors, String>) {
+        assert_eq!(Colors::try_from(c), expected);
+    }
+
+    #[rstest]
     #[case("roygbv", 11)]
     #[case("vbgyor", 30)]
     #[case("vvvvvv", 35)]
     fn test_part1(#[case] input: &str, #[case] distance: i32) {
         assert_eq!(part1(input), Ok(distance));
+    }
+
+    #[test]
+    fn test_part1_invalid_input() {
+        assert_eq!(
+            part1("rox"),
+            Err("The character x is not a valid color".to_string())
+        );
+    }
+
+    #[test]
+    fn test_count_colors_invalid_input() {
+        assert_eq!(
+            Colors::count_colors("rox"),
+            Err("The character x is not a valid color".to_string())
+        );
     }
 
     #[rstest]
