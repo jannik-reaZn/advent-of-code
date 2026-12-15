@@ -9,12 +9,12 @@ const COLOR_COUNT: i32 = 6;
 
 #[derive(Clone, Copy, Hash, PartialEq, Eq, Debug)]
 enum Color {
-    Red,
-    Orange,
-    Yellow,
-    Green,
-    Blue,
-    Violet,
+    Red = 0,
+    Orange = 1,
+    Yellow = 2,
+    Green = 3,
+    Blue = 4,
+    Violet = 5,
 }
 
 impl Color {
@@ -101,6 +101,17 @@ mod tests {
     #[case(Color::Violet, Color::Red, 1)]
     fn test_color_distance(#[case] from: Color, #[case] to: Color, #[case] distance: i32) {
         assert_eq!(from.distance(to), distance);
+    }
+
+    #[rstest]
+    #[case(Color::Red, 0)]
+    #[case(Color::Orange, 1)]
+    #[case(Color::Yellow, 2)]
+    #[case(Color::Green, 3)]
+    #[case(Color::Blue, 4)]
+    #[case(Color::Violet, 5)]
+    fn test_color_discriminant(#[case] color: Color, #[case] expected: i32) {
+        assert_eq!(color as i32, expected);
     }
 
     #[rstest]
