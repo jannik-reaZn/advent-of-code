@@ -1,9 +1,9 @@
-use std::collections::HashMap;
+//! Solution for Day 2
+//!
+//! This module contains the logic for solving both parts of day 2.
+//! Tests are included in this file using #[cfg(test)].
 
-/// Solution for Day 2
-///
-/// This module contains the logic for solving both parts of day 2.
-/// Tests are included in this file using #[cfg(test)].
+use std::collections::HashMap;
 
 #[derive(Clone, Copy, Hash, PartialEq, Eq, Debug)]
 pub enum Colors {
@@ -31,25 +31,28 @@ impl Colors {
             .max_by_key(|&(_, distance)| distance)
     }
 
-    pub fn count_colors(colors: Vec<char>) -> HashMap<Colors, i32> {
+    pub fn count_colors(colors: &str) -> HashMap<Colors, i32> {
         let mut colors_count = HashMap::new();
-        for c in colors {
-            let color = Colors::from_char(c).expect("Invalid color");
-            colors_count.entry(color).or_insert(0);
-            colors_count.insert(color, colors_count[&color] + 1);
+        for c in colors.chars() {
+            let color = Colors::try_from(c).expect("counting colors");
+            *colors_count.entry(color).or_insert(0) += 1;
         }
         colors_count
     }
+}
 
-    pub fn from_char(c: char) -> Option<Self> {
-        match c {
-            'r' => Some(Colors::R),
-            'o' => Some(Colors::O),
-            'y' => Some(Colors::Y),
-            'g' => Some(Colors::G),
-            'b' => Some(Colors::B),
-            'v' => Some(Colors::V),
-            _ => None,
+impl TryFrom<char> for Colors {
+    type Error = String;
+
+    fn try_from(value: char) -> Result<Self, Self::Error> {
+        match value {
+            'r' => Ok(Colors::R),
+            'o' => Ok(Colors::O),
+            'y' => Ok(Colors::Y),
+            'g' => Ok(Colors::G),
+            'b' => Ok(Colors::B),
+            'v' => Ok(Colors::V),
+            _ => Err(format!("The character {value} is not a valid color")),
         }
     }
 }
@@ -58,7 +61,7 @@ pub fn part1(input: &str) -> i32 {
     let mut total_distance = 0;
     let mut from = Colors::R;
     for c in input.trim().chars() {
-        let to = Colors::from_char(c).expect("invalid color in input");
+        let to = Colors::try_from(c).expect("parsing part 1 input");
         total_distance += Colors::distance(from, to);
         from = to;
     }
@@ -68,8 +71,7 @@ pub fn part1(input: &str) -> i32 {
 pub fn part2(input: &str) -> i32 {
     let mut total_distance = 0;
     let mut from = Colors::R;
-    let colors: Vec<char> = input.trim().chars().collect();
-    let mut count = Colors::count_colors(colors);
+    let mut count = Colors::count_colors(input.trim());
     while !count.is_empty() {
         let Some((color, dist)) = Colors::max_distance(&count, from) else {
             break;
@@ -109,9 +111,9 @@ mod tests {
     }
 
     #[rstest]
-    #[case(vec!['v', 'v', 'v'], HashMap::from([(Colors::V, 3)]))]
-    #[case(vec!['v', 'v', 'r'], HashMap::from([(Colors::V, 2), (Colors::R, 1)]))]
-    fn test_count_colors(#[case] colors: Vec<char>, #[case] color_count: HashMap<Colors, i32>) {
+    #[case("vvv", HashMap::from([(Colors::V, 3)]))]
+    #[case("vvr", HashMap::from([(Colors::V, 2), (Colors::R, 1)]))]
+    fn test_count_colors(#[case] colors: &str, #[case] color_count: HashMap<Colors, i32>) {
         assert_eq!(Colors::count_colors(colors), color_count);
     }
 
